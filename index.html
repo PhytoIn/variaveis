@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Tipos de Variáveis</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #dce8f0;
+  --card: #ffffff;
+  --primary: #2c3e6b;
+  --accent: #e63946;
+  --success: #2a9d8f;
+  --warning: #e9c46a;
+  --btn-bg: #f0f4f8;
+  --btn-border: #c5cdd8;
+  --btn-hover: #e2e8f0;
+  --btn-correct: #2a9d8f;
+  --btn-wrong: #e63946;
+  --text: #1a1a2e;
+  --text-light: #5a6070;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 6px 24px rgba(0,0,0,0.12);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+  padding: 24px 20px;
+  flex: 1;
+  animation: fadeIn 0.35s ease;
+}
+
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes timerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(230,57,70,0); }
+  50% { box-shadow: 0 0 0 8px rgba(230,57,70,0.15); }
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* ========== MENU ========== */
+#menu { justify-content: flex-start; padding-top: 48px; gap: 36px; }
+
+.speed-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.speed-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.speed-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-radius: 8px;
+  padding: 4px 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 60px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 85%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--btn-border);
+  outline: none;
+  margin-top: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 3px solid var(--card);
+  box-shadow: var(--shadow);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 3px solid var(--card);
+  box-shadow: var(--shadow);
+}
+
+.menu-buttons {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-phase {
+  flex: 1;
+  max-width: 160px;
+  padding: 14px 0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+
+.btn-phase:active {
+  transform: scale(0.96);
+  background: var(--btn-hover);
+}
+
+/* ========== GAME SCREEN ========== */
+#game { justify-content: flex-start; padding-top: 20px; gap: 0; }
+
+.game-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.game-info {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+.timer-bar-container {
+  width: 100%;
+  height: 8px;
+  background: #d0d8e4;
+  border-radius: 4px;
+  margin: 12px 0 16px 0;
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  background: var(--success);
+  border-radius: 4px;
+  transition: width 0.3s linear, background-color 0.5s;
+  width: 100%;
+}
+
+.timer-bar.warning { background: var(--warning); }
+.timer-bar.danger { background: var(--accent); animation: timerPulse 0.8s infinite; }
+
+.challenge-card {
+  width: 100%;
+  background: var(--card);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 20px;
+  animation: pop 0.35s ease;
+}
+
+.challenge-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.challenge-text {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.25;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.btn-option {
+  position: relative;
+  padding: 16px 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.18s;
+  line-height: 1.25;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: break-word;
+}
+
+.btn-option:active:not(.disabled) {
+  transform: scale(0.95);
+}
+
+.btn-option.correct {
+  background: var(--btn-correct);
+  color: #fff;
+  border-color: var(--btn-correct);
+  animation: pulse 0.4s;
+}
+
+.btn-option.wrong {
+  background: var(--btn-wrong);
+  color: #fff;
+  border-color: var(--btn-wrong);
+  animation: shake 0.4s;
+}
+
+.btn-option.disabled {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.btn-option.reveal-correct {
+  border-color: var(--btn-correct);
+  background: rgba(42,157,143,0.12);
+}
+
+.feedback {
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-align: center;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 0.3s ease;
+}
+
+.feedback.correct { color: var(--btn-correct); }
+.feedback.wrong { color: var(--btn-wrong); }
+.feedback.timeout { color: var(--warning); }
+
+.btn-back {
+  margin-top: auto;
+  padding: 12px 32px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: linear-gradient(135deg, #dce8f0, #c8d8e8);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+
+.btn-back:active { transform: scale(0.96); }
+
+/* ========== END SCREEN ========== */
+#endscreen {
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.trophy { font-size: 4rem; animation: pulse 1.5s infinite; }
+
+.end-stats {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-light);
+  line-height: 2;
+}
+
+.end-stats span {
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 1.3rem;
+}
+
+.btn-restart {
+  padding: 14px 40px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.2s;
+}
+
+.btn-restart:active { transform: scale(0.96); }
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  padding: 16px 0 12px 0;
+  font-weight: 600;
+}
+
+/* Phase transition overlay */
+.phase-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(44,62,107,0.92);
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+.phase-overlay.active { display: flex; }
+
+.phase-overlay h2 {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.phase-overlay p {
+  color: rgba(255,255,255,0.8);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Inactivity popup */
+.inactivity-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.inactivity-overlay.active { display: flex; }
+
+.inactivity-box {
+  background: #eaf4f0;
+  border-radius: var(--radius);
+  padding: 22px 24px 18px 24px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inactivity-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.inactivity-msg .icon { font-size: 1.3rem; flex-shrink: 0; }
+
+.inactivity-box .btn-ok {
+  align-self: flex-end;
+  padding: 10px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--btn-correct);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+
+.inactivity-box .btn-ok:active { transform: scale(0.95); }
+</style>
+</head>
+<body>
+
+<!-- ===== MENU ===== -->
+<div id="menu" class="screen active">
+  <h1>Tipos de variáveis</h1>
+  <div class="speed-section">
+    <div class="speed-label">Velocidade</div>
+    <div class="speed-value" id="speedDisplay">30 s</div>
+    <input type="range" id="speedSlider" min="3" max="60" value="30" step="1">
+  </div>
+  <div class="menu-buttons">
+    <button class="btn-phase" onclick="startGame(1)">Fase 1</button>
+    <button class="btn-phase" onclick="startGame(2)">Fase 2</button>
+  </div>
+  <footer>© 2026 Rodrigo Pereira</footer>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="game" class="screen">
+  <div class="game-header">
+    <h1>Tipos de variáveis</h1>
+    <div class="game-info" id="gameInfo">Fase 1 | Pontos: 0 | Tempo: 0 s</div>
+  </div>
+  <div class="timer-bar-container">
+    <div class="timer-bar" id="timerBar"></div>
+  </div>
+  <div class="challenge-card">
+    <div class="challenge-label" id="challengeLabel">Qual variável é</div>
+    <div class="challenge-text" id="challengeText">—</div>
+  </div>
+  <div class="options-grid" id="optionsGrid"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="btn-back" onclick="backToMenu()">Voltar ao menu</button>
+  <footer>© 2026 Rodrigo Pereira</footer>
+</div>
+
+<!-- ===== PHASE TRANSITION OVERLAY ===== -->
+<div id="phaseOverlay" class="phase-overlay">
+  <h2 id="phaseOverlayTitle">Fase 2!</h2>
+  <p id="phaseOverlayText">Agora identifique o tipo da variável</p>
+</div>
+
+<!-- ===== INACTIVITY POPUP ===== -->
+<div id="inactivityOverlay" class="inactivity-overlay">
+  <div class="inactivity-box">
+    <div class="inactivity-msg">
+      <span class="icon">⏰</span>
+      <span>Hmm, o tempo esgotou 3 vezes seguidas... Voltando ao menu principal</span>
+    </div>
+    <button class="btn-ok" onclick="confirmInactivity()">OK</button>
+  </div>
+</div>
+
+<!-- ===== END SCREEN ===== -->
+<div id="endscreen" class="screen">
+  <div class="trophy">🏆</div>
+  <h1>Parabéns!</h1>
+  <div class="end-stats" id="endStats"></div>
+  <button class="btn-restart" onclick="backToMenu()">Jogar novamente</button>
+  <footer>© 2026 Rodrigo Pereira</footer>
+</div>
+
+<script>
+// ========== DATA ==========
+const DATA = {
+  "quantitativa_continua": {
+    synonyms: ["Quantitativa contínua", "Numérica contínua"],
+    variables: [
+      "Comprimento da tíbia","Massa corporal","Altura de planta","Diâmetro à altura do peito",
+      "Área foliar","Volume de fruto","Taxa de fotossíntese","Taxa de transpiração",
+      "Condutância estomática","Teor de clorofila","Temperatura corporal","Temperatura do solo",
+      "Umidade relativa do ar","Precipitação acumulada","Velocidade do vento",
+      "Concentração de CO₂ atmosférico","Concentração de nitrogênio no solo","pH do solo",
+      "Salinidade da água","Oxigênio dissolvido na água","Taxa metabólica basal",
+      "Consumo de oxigênio","Pressão arterial","Tempo de voo","Distância percorrida",
+      "Velocidade de deslocamento","Área de vida","Taxa de crescimento populacional",
+      "Biomassa vegetal","Produção primária líquida","Taxa de decomposição",
+      "Conteúdo de água no solo","Espessura da casca","Comprimento de raiz",
+      "Densidade de madeira","Concentração do néctar","Taxa de herbivoria","Altitude",
+      "Profundidade da água","Intensidade luminosa","Tempo de germinação",
+      "Tempo de desenvolvimento larval","Tamanho de asa","Comprimento do corpo",
+      "Massa seca","Massa úmida","Teor de proteína","Teor de lipídios",
+      "Taxa de evaporação","Volume de néctar"
+    ]
+  },
+  "quantitativa_discreta": {
+    synonyms: ["Quantitativa discreta", "Numérica discreta"],
+    variables: [
+      "Número de frutos por planta","Abundância de indivíduos na população","Riqueza de espécies",
+      "Quantidade de sementes","Total de folhas por indivíduo","Contagem de flores por planta",
+      "Número de inflorescências por planta","Quantidade de ovos","Total de ovos por ninho",
+      "Número de vespas por figo","Total de adultos emergidos","Frequência de visitas de polinizadores",
+      "Quantidade de interações planta-polinizador","Número de presas capturadas",
+      "Frequência de eventos de predação","Carga de parasitas por hospedeiro",
+      "Total de hospedeiros infectados","Número de células por amostra",
+      "Número de colônias bacterianas","Frequência de divisões celulares",
+      "Quantidade de mutações gênicas","Número de loci polimórficos",
+      "Quantidade de alelos por locus","Total de indivíduos heterozigotos",
+      "Número de genes expressos","Quantidade de televisores por casa",
+      "Riqueza de táxons amostrados","Total de indivíduos marcados",
+      "Número de recapturas registradas","Quantidade de trilhas registradas",
+      "Total de ninhos na área","Número de territórios ocupados",
+      "Frequência de vocalizações registradas","Abundância de indivíduos por ponto",
+      "Quantidade de quadrantes ocupados","Total de árvores mortas",
+      "Número de brotos por planta","Quantidade de galhas por folha",
+      "Carga de herbívoros por planta","Número de filhotes por parto",
+      "Frequência de tentativas de acasalamento","Número de cópulas registradas",
+      "Quantidade de descendentes por indivíduo","Frequência de eventos de dispersão",
+      "Total de sementes germinadas","Número de falhas de germinação",
+      "Quantidade de indivíduos sobreviventes","Total de indivíduos mortos",
+      "Número de indivíduos adultos","Número de pétalas por flor"
+    ]
+  },
+  "qualitativa_nominal": {
+    synonyms: ["Qualitativa nominal", "Categórica não ordenada"],
+    variables: [
+      "Espécies de polinizadores","Espécies de dispersores","Espécies de herbívoros",
+      "Espécies de parasitóides","Espécies de predadores","Espécies de hospedeiros",
+      "Espécies de árvores","Espécies de gramíneas","Espécies de epífitas",
+      "Espécies de bactérias","Espécies de fungos","Espécies de algas",
+      "Espécies de peixes","Espécies de aves","Espécies de mamíferos",
+      "Guildas de polinizadores","Guildas de dispersores","Guildas de herbívoros",
+      "Guildas de predadores","Guildas tróficas","Guildas florais",
+      "Guildas de forrageamento","Guildas de nidificação","Guildas de decompositores",
+      "Guildas de visitantes florais","Marcas de automóveis","Marcas de bicicletas",
+      "Marcas de celulares","Marcas de biscoitos","Marcas de tênis",
+      "Marcas de mochilas","Marcas de GPS","Marcas de câmeras",
+      "Marcas de microscópios","Marcas de notebooks","Modelos de armadilhas",
+      "Modelos de celulares","Modelos de automóveis","Modelos de bicicletas",
+      "Modelos de microscópios","Modelos de câmeras","Modelos de drones",
+      "Modelos de redes entomológicas","Modelos de coletores","Modelos de incubadoras",
+      "Tipos de polinização","Tipos de dispersão","Tipos de folhas",
+      "Tipos de ninhos","Tipos de frutos"
+    ]
+  },
+  "qualitativa_ordinal": {
+    synonyms: ["Qualitativa ordinal", "Categórica ordenada"],
+    variables: [
+      "Classe de tamanho","Porte da planta","Estágio de desenvolvimento","Estádio larval",
+      "Fase fenológica","Grau de decomposição","Classe de infestação","Nível de herbivoria",
+      "Grau de severidade da doença","Classe de abundância","Intensidade de floração",
+      "Intensidade de frutificação","Nível de umidade do solo","Grau de compactação do solo",
+      "Classe de declividade","Nível de luminosidade","Nível de sombreamento",
+      "Classe de turbidez da água","Grau de salinidade","Classe de profundidade",
+      "Posição vertical no dossel","Estrato da vegetação","Classe de dominância",
+      "Classe de cobertura vegetal","Nível de perturbação ambiental",
+      "Grau de conservação do habitat","Classe de fragmentação","Nível de urbanização",
+      "Grau de isolamento populacional","Classe de risco de extinção",
+      "Grau de suscetibilidade","Fase de vida do inseto","Grau de atividade locomotora",
+      "Nível de agressividade","Intensidade de vocalização",
+      "Intensidade da resposta comportamental","Grau de preferência alimentar",
+      "Classe de aceitação de recurso","Grau de especialização trófica",
+      "Nível de sociabilidade","Classe de escolaridade","Faixa de renda",
+      "Grau de satisfação","Nível de concordância","Frequência de consumo",
+      "Intensidade de dor","Classe de desempenho","Classe de qualidade",
+      "Estágio de maturação do fruto","Cor da flor"
+    ]
+  }
+};
+
+const TYPE_KEYS = ["quantitativa_continua","quantitativa_discreta","qualitativa_nominal","qualitativa_ordinal"];
+
+// All 8 synonym names for Phase 1 challenge display
+const ALL_TYPE_NAMES = [
+  "Quantitativa contínua","Numérica contínua",
+  "Quantitativa discreta","Numérica discreta",
+  "Qualitativa nominal","Categórica não ordenada",
+  "Qualitativa ordinal","Categórica ordenada"
+];
+
+// Map any synonym to its canonical key
+function synonymToKey(name) {
+  for (const key of TYPE_KEYS) {
+    if (DATA[key].synonyms.includes(name)) return key;
+  }
+  return null;
+}
+
+// ========== GAME STATE ==========
+let state = {
+  phase: 1,
+  points: 0,
+  totalTime: 0,
+  speed: 30,
+  timer: null,
+  timerInterval: null,
+  roundActive: false,
+  correctKey: null,
+  startTimestamp: null,
+  roundStart: null,
+  consecutiveTimeouts: 0,
+  usedVariables: { quantitativa_continua: new Set(), quantitativa_discreta: new Set(), qualitativa_nominal: new Set(), qualitativa_ordinal: new Set() }
+};
+
+// ========== UTILITIES ==========
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickUnusedVariable(key) {
+  const vars = DATA[key].variables;
+  const used = state.usedVariables[key];
+  const available = vars.filter(v => !used.has(v));
+  if (available.length === 0) {
+    state.usedVariables[key].clear();
+    return pickRandom(vars);
+  }
+  const chosen = pickRandom(available);
+  used.add(chosen);
+  return chosen;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return m > 0 ? `${m}m ${s}s` : `${s} s`;
+}
+
+// ========== MENU ==========
+const speedSlider = document.getElementById('speedSlider');
+const speedDisplay = document.getElementById('speedDisplay');
+
+speedSlider.addEventListener('input', () => {
+  speedDisplay.textContent = speedSlider.value + ' s';
+});
+
+// ========== START GAME ==========
+function startGame(phase) {
+  state.phase = phase;
+  state.points = 0;
+  state.totalTime = 0;
+  state.speed = parseInt(speedSlider.value);
+  state.startTimestamp = Date.now();
+  state.consecutiveTimeouts = 0;
+  state.usedVariables = { quantitativa_continua: new Set(), quantitativa_discreta: new Set(), qualitativa_nominal: new Set(), qualitativa_ordinal: new Set() };
+  showScreen('game');
+  nextRound();
+}
+
+function backToMenu() {
+  clearTimers();
+  showScreen('menu');
+}
+
+function clearTimers() {
+  if (state.timer) clearTimeout(state.timer);
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.roundActive = false;
+}
+
+// ========== UPDATE INFO ==========
+function updateInfo() {
+  const elapsed = Math.floor((Date.now() - state.startTimestamp) / 1000);
+  state.totalTime = elapsed;
+  document.getElementById('gameInfo').textContent =
+    `Fase ${state.phase} | Pontos: ${state.points} | Tempo: ${formatTime(elapsed)}`;
+}
+
+// ========== NEXT ROUND ==========
+function nextRound() {
+  clearTimers();
+  updateInfo();
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+
+  if (state.phase === 1) {
+    setupPhase1();
+  } else {
+    setupPhase2();
+  }
+
+  // Timer
+  let remaining = state.speed;
+  const bar = document.getElementById('timerBar');
+  bar.style.width = '100%';
+  bar.className = 'timer-bar';
+
+  state.timerInterval = setInterval(() => {
+    remaining -= 0.1;
+    if (remaining < 0) remaining = 0;
+    const pct = (remaining / state.speed) * 100;
+    bar.style.width = pct + '%';
+
+    if (pct < 20) bar.className = 'timer-bar danger';
+    else if (pct < 50) bar.className = 'timer-bar warning';
+    else bar.className = 'timer-bar';
+
+    updateInfo();
+  }, 100);
+
+  state.timer = setTimeout(() => {
+    handleTimeout();
+  }, state.speed * 1000);
+
+  state.roundActive = true;
+}
+
+// ========== PHASE 1: Variable shown → pick type ==========
+function setupPhase1() {
+  // Pick random type key, then random variable
+  const correctKey = pickRandom(TYPE_KEYS);
+  const variable = pickUnusedVariable(correctKey);
+  state.correctKey = correctKey;
+
+  document.getElementById('challengeLabel').textContent = 'Qual o tipo da variável';
+  document.getElementById('challengeText').textContent = variable;
+
+  // For each type, pick a random synonym
+  const options = shuffle(TYPE_KEYS).map(key => ({
+    key,
+    label: pickRandom(DATA[key].synonyms)
+  }));
+
+  const shuffled = shuffle(options);
+  const grid = document.getElementById('optionsGrid');
+
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-option';
+    btn.textContent = opt.label;
+    btn.dataset.key = opt.key;
+    btn.addEventListener('click', () => handleAnswer(btn, opt.key, correctKey));
+    grid.appendChild(btn);
+  });
+}
+
+// ========== PHASE 2: Type shown → pick variable ==========
+function setupPhase2() {
+  // Pick random type name (from all 8 synonyms)
+  const typeName = pickRandom(ALL_TYPE_NAMES);
+  const correctKey = synonymToKey(typeName);
+  state.correctKey = correctKey;
+
+  document.getElementById('challengeLabel').textContent = 'Qual variável é';
+  document.getElementById('challengeText').textContent = typeName;
+
+  // Pick one variable from each type
+  const options = shuffle(TYPE_KEYS).map(key => ({
+    key,
+    variable: pickUnusedVariable(key)
+  }));
+
+  const shuffled = shuffle(options);
+  const grid = document.getElementById('optionsGrid');
+
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-option';
+    btn.textContent = opt.variable;
+    btn.dataset.key = opt.key;
+    btn.addEventListener('click', () => handleAnswer(btn, opt.key, correctKey));
+    grid.appendChild(btn);
+  });
+}
+
+// ========== HANDLE ANSWER ==========
+function handleAnswer(btn, selectedKey, correctKey) {
+  if (!state.roundActive) return;
+  state.roundActive = false;
+  clearTimers();
+  state.consecutiveTimeouts = 0;
+
+  const buttons = document.querySelectorAll('.btn-option');
+  const feedbackEl = document.getElementById('feedback');
+
+  if (selectedKey === correctKey) {
+    state.points++;
+    btn.classList.add('correct');
+    feedbackEl.textContent = 'Correto!';
+    feedbackEl.className = 'feedback correct';
+  } else {
+    btn.classList.add('wrong');
+    feedbackEl.textContent = 'Errado!';
+    feedbackEl.className = 'feedback wrong';
+    // reveal correct
+    buttons.forEach(b => {
+      if (b.dataset.key === correctKey) b.classList.add('reveal-correct');
+    });
+  }
+
+  buttons.forEach(b => b.classList.add('disabled'));
+  updateInfo();
+
+  // Check transitions
+  setTimeout(() => {
+    if (state.points >= 40) {
+      endGame();
+    } else if (state.phase === 1 && state.points >= 20) {
+      transitionToPhase2();
+    } else {
+      nextRound();
+    }
+  }, 1200);
+}
+
+// ========== HANDLE TIMEOUT ==========
+function handleTimeout() {
+  if (!state.roundActive) return;
+  state.roundActive = false;
+  clearTimers();
+
+  state.points--;
+  state.consecutiveTimeouts++;
+
+  const buttons = document.querySelectorAll('.btn-option');
+  const feedbackEl = document.getElementById('feedback');
+
+  feedbackEl.textContent = 'Tempo esgotado!';
+  feedbackEl.className = 'feedback timeout';
+
+  buttons.forEach(b => {
+    b.classList.add('disabled');
+    if (b.dataset.key === state.correctKey) b.classList.add('reveal-correct');
+  });
+
+  updateInfo();
+
+  // If 3 consecutive timeouts, show inactivity popup
+  if (state.consecutiveTimeouts >= 3) {
+    setTimeout(() => {
+      showInactivityPopup();
+    }, 1500);
+    return;
+  }
+
+  setTimeout(() => {
+    if (state.points >= 40) {
+      endGame();
+    } else if (state.phase === 1 && state.points >= 20) {
+      transitionToPhase2();
+    } else {
+      nextRound();
+    }
+  }, 1500);
+}
+
+// ========== PHASE TRANSITION ==========
+function transitionToPhase2() {
+  state.phase = 2;
+  const overlay = document.getElementById('phaseOverlay');
+  document.getElementById('phaseOverlayTitle').textContent = 'Fase 2!';
+  document.getElementById('phaseOverlayText').textContent = 'Agora identifique a variável correspondente ao tipo';
+  overlay.classList.add('active');
+
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    nextRound();
+  }, 3500);
+}
+
+// ========== END GAME ==========
+function endGame() {
+  clearTimers();
+  const elapsed = Math.floor((Date.now() - state.startTimestamp) / 1000);
+  document.getElementById('endStats').innerHTML =
+    `Pontuação final: <span>${state.points}</span><br>` +
+    `Tempo total: <span>${formatTime(elapsed)}</span>`;
+  showScreen('endscreen');
+}
+
+// Keep info updating
+setInterval(() => {
+  if (document.getElementById('game').classList.contains('active')) {
+    updateInfo();
+  }
+}, 1000);
+
+// ========== INACTIVITY (triggered by 3 consecutive timeouts) ==========
+function showInactivityPopup() {
+  clearTimers();
+  document.getElementById('inactivityOverlay').classList.add('active');
+}
+
+function confirmInactivity() {
+  document.getElementById('inactivityOverlay').classList.remove('active');
+  backToMenu();
+}
+</script>
+</body>
+</html>
