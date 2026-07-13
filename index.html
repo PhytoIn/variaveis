@@ -470,6 +470,217 @@ footer {
 }
 
 .inactivity-box .btn-ok:active { transform: scale(0.95); }
+
+/* ========== NAME / PLAYER ========== */
+.player-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 8px;
+}
+
+.player-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.player-input-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+#playerName {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#playerName:focus { border-color: var(--primary); }
+
+#savedNames {
+  padding: 10px 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  max-width: 44%;
+  cursor: pointer;
+}
+
+/* ========== LEADERBOARD (MENU) ========== */
+.leaderboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leaderboard-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  box-shadow: var(--shadow);
+  animation: pop 0.3s ease;
+}
+
+.lb-row.top1 { border-color: var(--warning); }
+.lb-row.top2 { border-color: #b8c2cf; }
+.lb-row.top3 { border-color: #d8a878; }
+
+.lb-rank {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.lb-info { display: flex; flex-direction: column; min-width: 0; }
+
+.lb-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-date {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.lb-score {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--primary);
+  text-align: right;
+}
+
+.lb-empty {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+  padding: 14px 0;
+}
+
+.lb-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lb-btn {
+  padding: 7px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  color: var(--text-light);
+  box-shadow: var(--shadow);
+}
+
+.lb-btn:active { transform: scale(0.95); }
+.lb-btn.reset { color: var(--accent); border-color: rgba(230,57,70,0.35); }
+
+/* ========== ROUND SCOREBOARD (END SCREEN) ========== */
+.scoreboard {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sb-phase {
+  background: var(--card);
+  border: 2px solid var(--btn-border);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.sb-phase-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sb-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-light);
+  padding: 2px 0;
+}
+
+.sb-line b { color: var(--text); font-weight: 900; }
+.sb-line .acerto { color: var(--success); }
+.sb-line .erro { color: var(--accent); }
+
+.sb-general {
+  background: linear-gradient(135deg, var(--primary), #3a4f85);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sb-general .label { font-size: 1rem; font-weight: 800; }
+.sb-general .value { font-size: 1.8rem; font-weight: 900; }
 </style>
 </head>
 <body>
@@ -477,6 +688,17 @@ footer {
 <!-- ===== MENU ===== -->
 <div id="menu" class="screen active">
   <h1>Tipos de variáveis</h1>
+
+  <div class="player-section">
+    <div class="player-label">Jogador(a)</div>
+    <div class="player-input-row">
+      <input type="text" id="playerName" placeholder="Digite seu nome" maxlength="24" autocomplete="off">
+      <select id="savedNames" onchange="pickSavedName()">
+        <option value="">Salvos…</option>
+      </select>
+    </div>
+  </div>
+
   <div class="speed-section">
     <div class="speed-label">Velocidade</div>
     <div class="speed-value" id="speedDisplay">30 s</div>
@@ -486,6 +708,16 @@ footer {
     <button class="btn-phase" onclick="startGame(1)">Fase 1</button>
     <button class="btn-phase" onclick="startGame(2)">Fase 2</button>
   </div>
+
+  <div class="leaderboard">
+    <div class="leaderboard-title">🏅 Placar geral</div>
+    <div class="leaderboard-list" id="leaderboardList"></div>
+    <div class="lb-actions">
+      <button class="lb-btn" id="expandBtn" onclick="toggleExpand()" style="display:none;">Ver todos</button>
+      <button class="lb-btn reset" onclick="resetLeaderboard()">Limpar registros</button>
+    </div>
+  </div>
+
   <footer>© 2026 Rodrigo Pereira</footer>
 </div>
 
@@ -528,9 +760,10 @@ footer {
 <!-- ===== END SCREEN ===== -->
 <div id="endscreen" class="screen">
   <div class="trophy">🏆</div>
-  <h1>Parabéns!</h1>
+  <h1 id="endTitle">Parabéns!</h1>
   <div class="end-stats" id="endStats"></div>
-  <button class="btn-restart" onclick="backToMenu()">Jogar novamente</button>
+  <div class="scoreboard" id="scoreboard"></div>
+  <button class="btn-restart" onclick="backToMenu()">Voltar ao menu</button>
   <footer>© 2026 Rodrigo Pereira</footer>
 </div>
 
@@ -651,6 +884,13 @@ function synonymToKey(name) {
 }
 
 // ========== GAME STATE ==========
+function freshStats() {
+  return {
+    1: { acertos: 0, erros: 0, tempo: 0 },
+    2: { acertos: 0, erros: 0, tempo: 0 }
+  };
+}
+
 let state = {
   phase: 1,
   points: 0,
@@ -663,8 +903,172 @@ let state = {
   startTimestamp: null,
   roundStart: null,
   consecutiveTimeouts: 0,
+  stats: freshStats(),
+  saved: false,
   usedVariables: { quantitativa_continua: new Set(), quantitativa_discreta: new Set(), qualitativa_nominal: new Set(), qualitativa_ordinal: new Set() }
 };
+
+// ========== SCORING ==========
+const SCORE_SCALE = 100;
+
+// Pontos da fase = (acertos / soma dos tempos das respostas) * escala.
+// Respostas mais rápidas => menor tempo total => maior pontuação.
+function phaseScore(s) {
+  if (!s || s.acertos <= 0 || s.tempo <= 0) return 0;
+  return (s.acertos / s.tempo) * SCORE_SCALE;
+}
+
+function generalScore(stats) {
+  return phaseScore(stats[1]) + 1.5 * phaseScore(stats[2]);
+}
+
+function fmtScore(n) {
+  return (Math.round(n * 10) / 10).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+// ========== LEADERBOARD PERSISTENCE ==========
+const LB_KEY = 'tipovar_leaderboard_v1';
+let lbExpanded = false;
+
+function loadLeaderboard() {
+  try {
+    const raw = localStorage.getItem(LB_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLeaderboardArr(arr) {
+  try {
+    localStorage.setItem(LB_KEY, JSON.stringify(arr));
+  } catch (e) { /* storage indisponível */ }
+}
+
+// Salva o resultado da sessão atual (se houver ao menos uma resposta e um nome)
+function saveSessionResult() {
+  if (state.saved) return;
+  const totalAnswers = state.stats[1].acertos + state.stats[1].erros +
+                       state.stats[2].acertos + state.stats[2].erros;
+  if (totalAnswers === 0) return;
+
+  let name = document.getElementById('playerName').value.trim();
+  if (!name) name = 'Anônimo';
+
+  const record = {
+    name: name,
+    datetime: new Date().toISOString(),
+    p1: {
+      acertos: state.stats[1].acertos,
+      erros: state.stats[1].erros,
+      pontos: phaseScore(state.stats[1])
+    },
+    p2: {
+      acertos: state.stats[2].acertos,
+      erros: state.stats[2].erros,
+      pontos: phaseScore(state.stats[2])
+    },
+    geral: generalScore(state.stats)
+  };
+
+  const arr = loadLeaderboard();
+  arr.push(record);
+  saveLeaderboardArr(arr);
+  state.saved = true;
+}
+
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const dia = String(d.getDate()).padStart(2, '0');
+  const mes = String(d.getMonth() + 1).padStart(2, '0');
+  const ano = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${dia}/${mes}/${ano} · ${hh}:${mm}`;
+}
+
+function renderLeaderboard() {
+  const listEl = document.getElementById('leaderboardList');
+  const expandBtn = document.getElementById('expandBtn');
+  const arr = loadLeaderboard().slice().sort((a, b) => b.geral - a.geral);
+
+  listEl.innerHTML = '';
+
+  if (arr.length === 0) {
+    listEl.innerHTML = '<div class="lb-empty">Nenhuma pontuação salva ainda.<br>Jogue uma partida para aparecer aqui!</div>';
+    expandBtn.style.display = 'none';
+    return;
+  }
+
+  const shown = lbExpanded ? arr : arr.slice(0, 5);
+
+  shown.forEach((r, i) => {
+    const row = document.createElement('div');
+    row.className = 'lb-row' + (i < 3 ? ' top' + (i + 1) : '');
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+    row.innerHTML =
+      `<div class="lb-rank">${medal}</div>` +
+      `<div class="lb-info">` +
+        `<div class="lb-name">${escapeHtml(r.name)}</div>` +
+        `<div class="lb-date">${fmtDateTime(r.datetime)}</div>` +
+      `</div>` +
+      `<div class="lb-score">${fmtScore(r.geral)}</div>`;
+    listEl.appendChild(row);
+  });
+
+  if (arr.length > 5) {
+    expandBtn.style.display = '';
+    expandBtn.textContent = lbExpanded ? 'Ver menos' : `Ver todos (${arr.length})`;
+  } else {
+    expandBtn.style.display = 'none';
+  }
+}
+
+function toggleExpand() {
+  lbExpanded = !lbExpanded;
+  renderLeaderboard();
+}
+
+function resetLeaderboard() {
+  if (loadLeaderboard().length === 0) return;
+  if (confirm('Tem certeza que deseja apagar TODOS os registros de pontuação? Esta ação não pode ser desfeita.')) {
+    saveLeaderboardArr([]);
+    lbExpanded = false;
+    renderLeaderboard();
+    refreshSavedNames();
+  }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+// ========== SAVED NAMES ==========
+function refreshSavedNames() {
+  const sel = document.getElementById('savedNames');
+  const arr = loadLeaderboard();
+  const names = [...new Set(arr.map(r => r.name))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+  sel.innerHTML = '<option value="">Salvos…</option>';
+  names.forEach(n => {
+    const opt = document.createElement('option');
+    opt.value = n;
+    opt.textContent = n;
+    sel.appendChild(opt);
+  });
+}
+
+function pickSavedName() {
+  const sel = document.getElementById('savedNames');
+  if (sel.value) {
+    document.getElementById('playerName').value = sel.value;
+  }
+  sel.value = '';
+}
 
 // ========== UTILITIES ==========
 function shuffle(arr) {
@@ -720,6 +1124,8 @@ function startGame(phase) {
   state.speed = parseInt(speedSlider.value);
   state.startTimestamp = Date.now();
   state.consecutiveTimeouts = 0;
+  state.stats = freshStats();
+  state.saved = false;
   state.usedVariables = { quantitativa_continua: new Set(), quantitativa_discreta: new Set(), qualitativa_nominal: new Set(), qualitativa_ordinal: new Set() };
   showScreen('game');
   nextRound();
@@ -727,7 +1133,15 @@ function startGame(phase) {
 
 function backToMenu() {
   clearTimers();
+  // Salva o resultado da sessão (se houve jogo) antes de zerar o placar da rodada
+  saveSessionResult();
+  state.stats = freshStats();
+  state.points = 0;
+  state.saved = false;
   showScreen('menu');
+  lbExpanded = false;
+  renderLeaderboard();
+  refreshSavedNames();
 }
 
 function clearTimers() {
@@ -783,6 +1197,7 @@ function nextRound() {
     handleTimeout();
   }, state.speed * 1000);
 
+  state.roundStart = Date.now();
   state.roundActive = true;
 }
 
@@ -854,12 +1269,18 @@ function handleAnswer(btn, selectedKey, correctKey) {
   const buttons = document.querySelectorAll('.btn-option');
   const feedbackEl = document.getElementById('feedback');
 
+  // Tempo desta resposta (em segundos) somado ao total da fase
+  const respTime = (Date.now() - state.roundStart) / 1000;
+  state.stats[state.phase].tempo += respTime;
+
   if (selectedKey === correctKey) {
     state.points++;
+    state.stats[state.phase].acertos++;
     btn.classList.add('correct');
     feedbackEl.textContent = 'Correto!';
     feedbackEl.className = 'feedback correct';
   } else {
+    state.stats[state.phase].erros++;
     btn.classList.add('wrong');
     feedbackEl.textContent = 'Errado!';
     feedbackEl.className = 'feedback wrong';
@@ -892,6 +1313,10 @@ function handleTimeout() {
 
   state.points--;
   state.consecutiveTimeouts++;
+
+  // Tempo esgotado conta como erro; soma o tempo cheio da rodada
+  state.stats[state.phase].erros++;
+  state.stats[state.phase].tempo += state.speed;
 
   const buttons = document.querySelectorAll('.btn-option');
   const feedbackEl = document.getElementById('feedback');
@@ -942,11 +1367,54 @@ function transitionToPhase2() {
 // ========== END GAME ==========
 function endGame() {
   clearTimers();
+  showEndScreen(true);
+}
+
+// isComplete = true quando o jogo atingiu o objetivo (40); false se encerrado antes
+function showEndScreen(isComplete) {
   const elapsed = Math.floor((Date.now() - state.startTimestamp) / 1000);
+
+  document.getElementById('endTitle').textContent = isComplete ? 'Parabéns!' : 'Resultado da rodada';
   document.getElementById('endStats').innerHTML =
-    `Pontuação final: <span>${state.points}</span><br>` +
     `Tempo total: <span>${formatTime(elapsed)}</span>`;
+
+  buildScoreboard();
+
+  // Salva o resultado desta sessão no placar geral
+  saveSessionResult();
+
   showScreen('endscreen');
+}
+
+function phaseBlock(num, s) {
+  return (
+    `<div class="sb-phase">` +
+      `<div class="sb-phase-title">Fase ${num}</div>` +
+      `<div class="sb-line"><span>Acertos</span> <b class="acerto">${s.acertos}</b></div>` +
+      `<div class="sb-line"><span>Erros</span> <b class="erro">${s.erros}</b></div>` +
+      `<div class="sb-line"><span>Tempo somado</span> <b>${(Math.round(s.tempo * 10) / 10)} s</b></div>` +
+      `<div class="sb-line"><span>Pontuação</span> <b>${fmtScore(phaseScore(s))}</b></div>` +
+    `</div>`
+  );
+}
+
+function buildScoreboard() {
+  const sb = document.getElementById('scoreboard');
+  const s1 = state.stats[1];
+  const s2 = state.stats[2];
+
+  let html = '';
+  // Só mostra a Fase 1 se houve alguma resposta nela
+  if (s1.acertos + s1.erros > 0) html += phaseBlock(1, s1);
+  if (s2.acertos + s2.erros > 0) html += phaseBlock(2, s2);
+
+  html +=
+    `<div class="sb-general">` +
+      `<span class="label">Pontuação geral<br><small style="font-weight:600;opacity:0.8;">Fase 1 + 1,5 × Fase 2</small></span>` +
+      `<span class="value">${fmtScore(generalScore(state.stats))}</span>` +
+    `</div>`;
+
+  sb.innerHTML = html;
 }
 
 // Keep info updating
@@ -966,6 +1434,10 @@ function confirmInactivity() {
   document.getElementById('inactivityOverlay').classList.remove('active');
   backToMenu();
 }
+
+// ========== INIT ==========
+renderLeaderboard();
+refreshSavedNames();
 </script>
 </body>
 </html>
